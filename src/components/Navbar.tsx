@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 
 interface NavbarProps {
@@ -8,6 +9,7 @@ interface NavbarProps {
   githubUrl: string;
   linkedinUrl: string;
   cvPath: string;
+  avatarPath: string;
 }
 
 const NAV_ITEMS = [
@@ -19,7 +21,13 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Navbar({ fullName, githubUrl, linkedinUrl, cvPath }: NavbarProps) {
+export function Navbar({
+  fullName,
+  githubUrl,
+  linkedinUrl,
+  cvPath,
+  avatarPath,
+}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -29,9 +37,13 @@ export function Navbar({ fullName, githubUrl, linkedinUrl, cvPath }: NavbarProps
           href="#top"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 font-mono text-xs font-bold text-white">
-            MG
-          </span>
+          <Image
+            src={avatarPath}
+            alt={fullName}
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full border border-slate-700 object-cover object-top"
+          />
           <span>{fullName}</span>
         </a>
 

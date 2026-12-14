@@ -24,6 +24,7 @@ async function main() {
       githubUrl: "https://github.com/mohammadgadi",
       linkedinUrl: "https://linkedin.com/in/mohammadgadi",
       cvPath: "/api/cv",
+      avatarPath: "/images/profile.jpg",
     },
   });
 

@@ -22,6 +22,7 @@ export default async function HomePage() {
         githubUrl={data.profile.githubUrl}
         linkedinUrl={data.profile.linkedinUrl}
         cvPath={data.profile.cvPath}
+        avatarPath={data.profile.avatarPath}
       />
 
       <main id="main-content" className="flex-1">

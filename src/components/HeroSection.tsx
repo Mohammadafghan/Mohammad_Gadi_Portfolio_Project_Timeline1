@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, Download, Github, Linkedin, MapPin } from "lucide-react";
 import type { PortfolioData } from "@/lib/portfolio-data";
 
@@ -7,14 +8,14 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile }: HeroSectionProps) {
   return (
-    <section id="top" className="relative overflow-hidden border-b border-slate-800/80 py-20 sm:py-28">
+    <section id="top" className="relative overflow-hidden border-b border-slate-800/80 py-16 sm:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-96 bg-gradient-to-b from-brand-600/20 via-brand-500/5 to-transparent blur-3xl"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-3xl">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             {profile.availability}
@@ -85,6 +86,31 @@ export function HeroSection({ profile }: HeroSectionProps) {
               <Linkedin className="h-4 w-4" />
               LinkedIn
             </a>
+          </div>
+        </div>
+
+        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          <div className="relative w-full max-w-xs sm:max-w-sm">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-brand-600/40 via-sky-400/20 to-emerald-500/30 blur-lg"
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-2 shadow-2xl">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-100">
+                <Image
+                  src={profile.avatarPath}
+                  alt={`${profile.fullName} portrait`}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 320px, 384px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex items-center justify-between px-3 py-3 text-xs">
+                <span className="font-semibold text-white">{profile.fullName}</span>
+                <span className="font-mono text-[11px] text-slate-400">IMSciences · BCS</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

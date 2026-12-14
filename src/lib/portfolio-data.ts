@@ -12,6 +12,7 @@ export interface PortfolioData {
     githubUrl: string;
     linkedinUrl: string;
     cvPath: string;
+    avatarPath: string;
   };
   education: Array<{
     id: string;
@@ -86,6 +87,7 @@ const FALLBACK_DATA: PortfolioData = {
     linkedinUrl:
       process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://linkedin.com/in/mohammadgadi",
     cvPath: "/api/cv",
+    avatarPath: "/images/profile.jpg",
   },
   education: [
     {

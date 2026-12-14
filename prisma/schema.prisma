@@ -19,6 +19,7 @@ model Profile {
   githubUrl    String
   linkedinUrl  String
   cvPath       String
+  avatarPath   String   @default("/images/profile.jpg")
   updatedAt    DateTime @updatedAt
 }
 

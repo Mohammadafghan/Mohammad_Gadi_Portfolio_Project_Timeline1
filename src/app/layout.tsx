@@ -44,6 +44,14 @@ export const metadata: Metadata = {
     title: "Mohammad Gadi | BCS Student & Full-Stack Web Developer",
     description:
       "Verified skills, categorized projects, academic background at IMSciences, downloadable CV, and direct contact.",
+    images: [
+      {
+        url: "/images/profile.jpg",
+        width: 778,
+        height: 1000,
+        alt: "Mohammad Gadi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
